@@ -1,4 +1,4 @@
-`import sys
+import sys
 
 clients = [
     {
@@ -13,11 +13,11 @@ clients = [
         'company': 'Facebook',
         'email': 'ricado@facebook.com',
         'position': 'Data engineer'
-    }
+    },
 ]
 
 
-def create_client(client_name):
+def create_client(client):
     global clients
 
     if client not in clients :
@@ -26,7 +26,8 @@ def create_client(client_name):
         print('Clients is not  in clients list')
 
 def list_clients():
-    global clients
+    print('uid | name | company | email | position')
+    print('*' * 50)
 
     for idx, client in enumerate(clients):
         print("{uid}| {name} | {company} | {email} | {position}".format(
@@ -36,32 +37,31 @@ def list_clients():
             email=client['email'],
             position=client['position']))
 
-def update_client(client_name, update_client_name):
+def update_client(client_id, update_client):
     global clients
 
-    if client_name in clients:
-        index = clients.index(client_name)
-        clients[index] = update_client_name
+    if len(clients) -1 >= client_id:
+        clients[client_id] = update_client
     else:
         print('client is not in clients list')
 
-def delete_client(client_name):
+def delete_client(client_id):
     global clients
 
-    if client_name in clients:
-        clients.remove(client_name)
-    else:
-        print('Clients is not in clients list')
+    for idx, client in enumerate(client):
+        if idx == client_id:
+            del clients[idx]
+            break
 
 def search_client(client_name):
 
     for client in clients:
-        if client != client_name:
+        if client ['name'] != client_name:
             continue
         else:
             return True
 
-def _get_client_field(field_name):
+def _get_client_field(field_name, message='What is the clients {}'):
     field = None
 
     while not field:
@@ -134,4 +134,3 @@ if __name__ == '__main__':
     else:
         print('Invalid command')
 
-`
